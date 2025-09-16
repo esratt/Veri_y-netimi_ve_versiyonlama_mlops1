@@ -1,0 +1,70 @@
+schema: '2.0'
+stages:
+  data_download:
+    cmd: python src/1_veri_indirme.py
+    deps:
+    - path: src/1_veri_indirme.py
+      hash: md5
+      md5: f181e6083da7bc2aec3bdee503c38e99
+      size: 962
+    outs:
+    - path: data/raw/titanic_original.csv
+      hash: md5
+      md5: 6a7a2ed01936ef56e903ba2bb2f6fbc6
+      size: 57910
+  data_clean:
+    cmd: python src/2_veri_temizleme.py
+    deps:
+    - path: data/raw/titanic_original.csv
+      hash: md5
+      md5: 6a7a2ed01936ef56e903ba2bb2f6fbc6
+      size: 57910
+    - path: src/2_veri_temizleme.py
+      hash: md5
+      md5: 67d41fddee6a3dae70b2e4e53e4b0be7
+      size: 1721
+    outs:
+    - path: data/processed/titanic_clean.csv
+      hash: md5
+      md5: 57c5bc9caba49302aeafa912622c3240
+      size: 57521
+  feature_engineering:
+    cmd: python src/3_feature_engineering.py
+    deps:
+    - path: data/processed/titanic_clean.csv
+      hash: md5
+      md5: 57c5bc9caba49302aeafa912622c3240
+      size: 57521
+    - path: src/3_feature_engineering.py
+      hash: md5
+      md5: 41b5db6dcc2ebebec33a6f2b798fe598
+      size: 2159
+    outs:
+    - path: data/processed/titanic_features.csv
+      hash: md5
+      md5: 463d2e832b08f87639cf82920e1cd49c
+      size: 71528
+  analysis:
+    cmd: python src/4_analiz.py
+    deps:
+    - path: data/processed/titanic_features.csv
+      hash: md5
+      md5: 463d2e832b08f87639cf82920e1cd49c
+      size: 71528
+    - path: src/4_analiz.py
+      hash: md5
+      md5: 3bbe764b135cb14e01134c641799ec55
+      size: 4224
+    outs:
+    - path: results/hayatta_kalma_analizi.png
+      hash: md5
+      md5: ac1e1da24b246002e353ce09c97abd5d
+      size: 224278
+    - path: results/metrics.json
+      hash: md5
+      md5: 6c131e9370212ed0607f5ff5799a8f68
+      size: 66
+    - path: results/yas_dagilimi.png
+      hash: md5
+      md5: c14b3b3866f17e45d489a5709e073d73
+      size: 84755
